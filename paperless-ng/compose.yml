@@ -33,7 +33,7 @@
 version: "3.4"
 services:
   broker:
-    image: docker.io/library/redis:8.10.1
+    image: docker.io/library/redis:8.10.2
     container_name: paperless-redis
     restart: unless-stopped
     networks:
@@ -75,7 +75,7 @@ services:
       - diun.enable=true
 
   webserver:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.2.0
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.2.1
     container_name: paperless-webserver
     restart: unless-stopped
     depends_on:
