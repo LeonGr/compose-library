@@ -87,7 +87,7 @@ services:
       - kibana
 
   evebox:
-    image: docker.io/jasonish/evebox:0.28.0
+    image: docker.io/jasonish/evebox:0.29.0
     container_name: ids-evebox
     restart: unless-stopped
     ports:
