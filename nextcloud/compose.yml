@@ -82,7 +82,7 @@ services:
 
   # Speed up preview generation (based on https://github.com/h2non/imaginary)
   imaginary:
-    image: docker.io/nextcloud/aio-imaginary:20260916_075031
+    image: docker.io/nextcloud/aio-imaginary:20260929_105435
     container_name: nextcloud-imaginary
     volumes:
       - nextcloud:/mnt/data:ro
