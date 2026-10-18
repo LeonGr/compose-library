@@ -32,6 +32,7 @@ services:
       - DB_NAME=$DB_NAME
       - DB_HOST=db
       - DB_PASSWORD=$DB_PASSWORD
+      - DEBUG=False
     ports:
         - "4000:8000"
         # To enable SMTP on port 2525, set SMTPD_PORT=2525 in .env
