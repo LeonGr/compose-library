@@ -441,6 +441,7 @@ services:
         - 5000:5000
     environment:
         - REDIS_URL=redis://redis:6379
+        - LOG_LEVEL=info
     depends_on:
         - redis
     labels:
