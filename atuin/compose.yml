@@ -4,7 +4,7 @@ services:
   atuin:
     restart: unless-stopped
     container_name: atuin
-    image: ghcr.io/atuinsh/atuin:18.24.1
+    image: ghcr.io/atuinsh/atuin:18.25.1
     command: start
     volumes:
       - "./config:/config"
@@ -30,10 +30,10 @@ services:
 
   postgresql:
     container_name: atuin-postgres
-    image: docker.io/library/postgres:18.6
+    image: docker.io/library/postgres:19.0
     restart: unless-stopped
     volumes:
-      - "./data:/var/lib/postgresql/18/docker"
+      - "./data:/var/lib/postgresql/19/docker"
     environment:
       POSTGRES_USER: $ATUIN_DB_USERNAME
       POSTGRES_PASSWORD: $ATUIN_DB_PASSWORD
