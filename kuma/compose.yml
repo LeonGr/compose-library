@@ -2,16 +2,16 @@ version: "3"
 
 services:
   uptime-kuma:
-    image: docker.io/louislam/uptime-kuma:2.5.6-rootless
+    image: docker.io/louislam/uptime-kuma:2.5.12-rootless
     restart: unless-stopped
     container_name: uptime-kuma
     ports:
       - 3001:3001
     volumes:
       - ./data:/app/data
-      - ../nginx/self_signed/rootCA.crt:/ca.crt:ro
+      #- ../nginx/self_signed/rootCA.crt:/ca.crt:ro
     environment:
-      NODE_EXTRA_CA_CERTS: '/ca.crt' # make node.js accept cert
+      #NODE_EXTRA_CA_CERTS: '/ca.crt' # make node.js accept cert
       TZ: UTC
     cap_add:
       - NET_RAW
