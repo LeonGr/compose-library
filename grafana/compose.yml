@@ -2,7 +2,7 @@ version: '3'
 
 services:
   grafana:
-    image: docker.io/grafana/grafana:13.2.4
+    image: docker.io/grafana/grafana:13.3.2
     container_name: grafana
     environment:
       - GF_SERVER_ROOT_URL=${GF_SERVER_ROOT_URL}
@@ -26,7 +26,7 @@ services:
       - diun.enable=true
 
   loki:
-    image: docker.io/grafana/loki:3.7.8
+    image: docker.io/grafana/loki:3.7.11
     container_name: grafana-loki
     command: -config.file=/etc/loki/local-config.yaml
     volumes:
@@ -82,7 +82,7 @@ services:
       - diun.enable=true
 
   node-exporter:
-    image: docker.io/prom/node-exporter:v1.12.1
+    image: docker.io/prom/node-exporter:v1.13.1
     container_name: grafana-node-exporter
     restart: unless-stopped
     volumes:
@@ -107,7 +107,7 @@ services:
       - diun.enable=true
 
   blackbox-exporter:
-    image: docker.io/prom/blackbox-exporter:v0.29.0
+    image: docker.io/prom/blackbox-exporter:v0.29.1
     container_name: grafana-blackbox-exporter
     ports:
       - "9115:9115"
@@ -136,6 +136,7 @@ services:
     environment:
       - CONTAINER_HOST=unix:///run/podman/podman.sock
     volumes:
+      # MANUAL: systemctl --user enable --now podman.socket
       - $XDG_RUNTIME_DIR/podman/podman.sock:/run/podman/podman.sock
     security_opt:
       - label=disable
@@ -169,7 +170,7 @@ services:
     restart: unless-stopped
     container_name: nut-exporter
     environment:
-      - NUT_EXPORTER_SERVER=host.containers.internal
+      - NUT_EXPORTER_SERVER=c4ll1st0
     command: --nut.vars_enable="" # an empty string will cause all numeric variables to be exported
     ports:
       9199:9199
