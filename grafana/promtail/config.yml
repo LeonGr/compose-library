@@ -38,5 +38,3 @@ scrape_configs:
       target_label: 'syslog_identifier'
     - source_labels: ['__journal_container_name']
       target_label: 'container'
-    - source_labels: ['__journal__pid']
-      target_label: 'pid'
