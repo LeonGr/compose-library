@@ -66,9 +66,9 @@ services:
     networks:
       - grafana
     group_add:
-      - 983 # systemd-journal group
+      - 981 # systemd-journal group
     x-podman.gidmaps:
-      - "+g983:@983" # map host systemd-journal group number to container
+      - "+g981:@981" # map host systemd-journal group number to container
     labels:
       # watch all tags
       - diun.watch_repo=true
