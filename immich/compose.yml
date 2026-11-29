@@ -12,6 +12,8 @@ services:
       DB_USERNAME: ${IMMICH_DB_USERNAME}
       DB_PASSWORD: ${IMMICH_DB_PASSWORD}
       DB_DATABASE_NAME: ${IMMICH_DB_DATABASE_NAME}
+      IMMICH_TELEMETRY_INCLUDE: all
+      IMMICH_HOST: "0.0.0.0"
     volumes:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ${IMMICH_UPLOAD_LOCATION}:/usr/src/app/upload
