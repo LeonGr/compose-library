@@ -107,7 +107,7 @@ services:
       - diun.enable=true
 
   blackbox-exporter:
-    image: docker.io/prom/blackbox-exporter:v0.29.1
+    image: docker.io/prom/blackbox-exporter:v0.30.0
     container_name: grafana-blackbox-exporter
     ports:
       - "9115:9115"
