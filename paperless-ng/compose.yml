@@ -33,7 +33,7 @@
 version: "3.4"
 services:
   broker:
-    image: docker.io/library/redis:8.12.0
+    image: docker.io/library/redis:8.12.1
     container_name: paperless-redis
     restart: unless-stopped
     networks:
