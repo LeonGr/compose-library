@@ -2,7 +2,7 @@ version: '3'
 
 services:
   server:
-    image: codeberg.org/forgejo/forgejo:17.0.0
+    image: codeberg.org/forgejo/forgejo:17.0.2
     restart: unless-stopped
     container_name: forgejo
     networks:
@@ -12,7 +12,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
     ports:
       - '3300:3000'
-      - '222:22'
+      - '2222:22'
     labels:
       # watch all tags
       - diun.watch_repo=true

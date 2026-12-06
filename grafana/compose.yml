@@ -1,57 +1,57 @@
 version: '3'
 
 services:
-  # grafana:
-    # image: docker.io/grafana/grafana:13.2.4
-    # container_name: grafana
-    # environment:
-      # - GF_SERVER_ROOT_URL=${GF_SERVER_ROOT_URL}
-      # - GF_DATE_FORMATS_DEFAULT_TIMEZONE=UTC
-    # volumes:
-      # - grafana-storage:/var/lib/grafana
-    # ports:
-      # - 3000:3000
-    # networks:
-      # - grafana
-    # labels:
-      # # watch all tags
-      # - diun.watch_repo=true
-      # # maximum number of tags to watch
-      # - diun.max_tags=3
-      # # sort by semantical versioning order
-      # - diun.sort_tags=semver
-      # # regular expression to filter tags
-      # - diun.include_tags=^\d+\.\d+\.\d+$
-      # # enable diun
-      # - diun.enable=true
+  grafana:
+    image: docker.io/grafana/grafana:13.3.2
+    container_name: grafana
+    environment:
+      - GF_SERVER_ROOT_URL=${GF_SERVER_ROOT_URL}
+      - GF_DATE_FORMATS_DEFAULT_TIMEZONE=UTC
+    volumes:
+      - grafana-storage:/var/lib/grafana
+    ports:
+      - 3000:3000
+    networks:
+      - grafana
+    labels:
+      # watch all tags
+      - diun.watch_repo=true
+      # maximum number of tags to watch
+      - diun.max_tags=3
+      # sort by semantical versioning order
+      - diun.sort_tags=semver
+      # regular expression to filter tags
+      - diun.include_tags=^\d+\.\d+\.\d+$
+      # enable diun
+      - diun.enable=true
 
-  # loki:
-    # image: docker.io/grafana/loki:3.7.8
-    # container_name: grafana-loki
-    # command: -config.file=/etc/loki/local-config.yaml
-    # volumes:
-      # - ~/Media/loki/:/loki
-      # - ./loki/local-config.yaml:/etc/loki/local-config.yaml
-    # ports:
-      # - "3100:3100"
-    # networks:
-      # - grafana
-    # labels:
-      # # watch all tags
-      # - diun.watch_repo=true
-      # # maximum number of tags to watch
-      # - diun.max_tags=3
-      # # sort by semantical versioning order
-      # - diun.sort_tags=semver
-      # # regular expression to filter tags
-      # - diun.include_tags=^\d+\.\d+\.\d+$
-      # # enable diun
-      # - diun.enable=true
-    # # also:
-    # # - run:
-    # # docker plugin install grafana/loki-docker-driver:2.4.2 --alias loki --grant-all-permissions
-    # # - change default logging driver:
-    # # https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#change-the-default-logging-driver
+  loki:
+    image: docker.io/grafana/loki:3.7.11
+    container_name: grafana-loki
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - ~/Media/loki/:/loki
+      - ./loki/local-config.yaml:/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+    networks:
+      - grafana
+    labels:
+      # watch all tags
+      - diun.watch_repo=true
+      # maximum number of tags to watch
+      - diun.max_tags=3
+      # sort by semantical versioning order
+      - diun.sort_tags=semver
+      # regular expression to filter tags
+      - diun.include_tags=^\d+\.\d+\.\d+$
+      # enable diun
+      - diun.enable=true
+    # also:
+    # - run:
+    # docker plugin install grafana/loki-docker-driver:2.4.2 --alias loki --grant-all-permissions
+    # - change default logging driver:
+    # https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#change-the-default-logging-driver
 
   promtail:
     image: docker.io/grafana/promtail:3.6.11
@@ -66,9 +66,9 @@ services:
     networks:
       - grafana
     group_add:
-      - 983 # systemd-journal group
+      - 981 # systemd-journal group
     x-podman.gidmaps:
-      - "+g983:@983" # map host systemd-journal group number to container
+      - "+g981:@981" # map host systemd-journal group number to container
     labels:
       # watch all tags
       - diun.watch_repo=true
@@ -107,7 +107,7 @@ services:
       - diun.enable=true
 
   blackbox-exporter:
-    image: docker.io/prom/blackbox-exporter:v0.30.0
+    image: docker.io/prom/blackbox-exporter:v0.29.1
     container_name: grafana-blackbox-exporter
     ports:
       - "9115:9115"
@@ -136,6 +136,7 @@ services:
     environment:
       - CONTAINER_HOST=unix:///run/podman/podman.sock
     volumes:
+      # MANUAL: systemctl --user enable --now podman.socket
       - $XDG_RUNTIME_DIR/podman/podman.sock:/run/podman/podman.sock
     security_opt:
       - label=disable
@@ -156,34 +157,34 @@ services:
       # enable diun
       - diun.enable=true
 
-  # cloud-storage-usage:
-    # image: localhost/cloud-storage-usage
-    # container_name: cloud-storage-usage
-    # ports:
-      # 9393:9393
-    # networks:
-      # - grafana
+  cloud-storage-usage:
+    image: localhost/cloud-storage-usage
+    container_name: cloud-storage-usage
+    ports:
+      9393:9393
+    networks:
+      - grafana
 
-  # nut-exporter:
-    # image: ghcr.io/druggeri/nut_exporter:3.3.0
-    # restart: unless-stopped
-    # container_name: nut-exporter
-    # environment:
-      # - NUT_EXPORTER_SERVER=host.containers.internal
-    # command: --nut.vars_enable="" # an empty string will cause all numeric variables to be exported
-    # ports:
-      # 9199:9199
-    # labels:
-      # # watch all tags
-      # - diun.watch_repo=true
-      # # maximum number of tags to watch
-      # - diun.max_tags=3
-      # # sort by semantical versioning order
-      # - diun.sort_tags=semver
-      # # regular expression to filter tags
-      # - diun.include_tags=^\d+\.\d+\.\d+$
-      # # enable diun
-      # - diun.enable=true
+  nut-exporter:
+    image: ghcr.io/druggeri/nut_exporter:3.3.0
+    restart: unless-stopped
+    container_name: nut-exporter
+    environment:
+      - NUT_EXPORTER_SERVER=c4ll1st0
+    command: --nut.vars_enable="" # an empty string will cause all numeric variables to be exported
+    ports:
+      9199:9199
+    labels:
+      # watch all tags
+      - diun.watch_repo=true
+      # maximum number of tags to watch
+      - diun.max_tags=3
+      # sort by semantical versioning order
+      - diun.sort_tags=semver
+      # regular expression to filter tags
+      - diun.include_tags=^\d+\.\d+\.\d+$
+      # enable diun
+      - diun.enable=true
 
 networks:
   grafana:
