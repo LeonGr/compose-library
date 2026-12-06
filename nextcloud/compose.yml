@@ -27,7 +27,7 @@ services:
 
 
   redis:
-    image: docker.io/library/redis:8.12.0
+    image: docker.io/library/redis:8.12.1
     container_name: nextcloud-redis
     restart: unless-stopped
     volumes:
@@ -82,7 +82,7 @@ services:
 
   # Speed up preview generation (based on https://github.com/h2non/imaginary)
   imaginary:
-    image: docker.io/nextcloud/aio-imaginary:20261119_161514
+    image: docker.io/nextcloud/aio-imaginary:20261202_125732
     container_name: nextcloud-imaginary
     volumes:
       - nextcloud:/mnt/data:ro
