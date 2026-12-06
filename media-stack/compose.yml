@@ -34,7 +34,7 @@ services:
 
 
   navidrome:
-    image: docker.io/deluan/navidrome:0.64.2
+    image: docker.io/deluan/navidrome:0.65.0
     container_name: media-navidrome
     restart: unless-stopped
     environment:
@@ -291,7 +291,7 @@ services:
       - diun.enable=true
 
   tdarr:
-    image: ghcr.io/haveagitgat/tdarr:3.10.00
+    image: ghcr.io/haveagitgat/tdarr:3.11.00
     container_name: media-tdarr
     restart: unless-stopped
     ports:
@@ -458,7 +458,7 @@ services:
 
 
   redis:
-    image: docker.io/library/redis:8.12.0
+    image: docker.io/library/redis:8.12.1
     container_name: media-redis
     restart: unless-stopped
     volumes:
@@ -476,7 +476,7 @@ services:
       - diun.enable=true
 
   scraparr:
-    image: ghcr.io/thecfu/scraparr:3.2.0
+    image: ghcr.io/thecfu/scraparr:3.2.1
     container_name: media-scraparr
     ports:
       - "7100:7100"
