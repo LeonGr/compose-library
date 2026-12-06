@@ -2,7 +2,7 @@ version: '3.5'
 
 services:
   tubearchivist:
-    image: docker.io/bbilly1/tubearchivist:v0.6.0
+    image: docker.io/bbilly1/tubearchivist:v0.6.1
     container_name: tubearchivist
     ports:
       - 8612:8000
@@ -39,7 +39,7 @@ services:
       - diun.enable=true
 
   tubearchivist-redis:
-    image: docker.io/library/redis:8.12.0
+    image: docker.io/library/redis:8.12.1
     container_name: tubearchivist-redis
     expose:
       - "6379"
