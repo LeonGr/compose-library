@@ -4,7 +4,7 @@ services:
   atuin:
     restart: unless-stopped
     container_name: atuin
-    image: ghcr.io/atuinsh/atuin:18.25.1
+    image: ghcr.io/atuinsh/atuin:18.26.0
     command: start
     volumes:
       - "./config:/config"
