@@ -39,7 +39,7 @@ services:
       - diun.enable=true
 
   tubearchivist-redis:
-    image: docker.io/library/redis:8.12.1
+    image: docker.io/library/redis:8.12.2
     container_name: tubearchivist-redis
     expose:
       - "6379"
