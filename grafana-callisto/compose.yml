@@ -55,7 +55,7 @@ services:
       - diun.enable=true
 
   prometheus_podman_exporter:
-    image: quay.io/navidys/prometheus-podman-exporter:v2.0.0
+    image: quay.io/navidys/prometheus-podman-exporter:v2.1.0
     container_name: grafana-prometheus-podman-exporter
     command: --collector.enhance-metrics
     environment:
