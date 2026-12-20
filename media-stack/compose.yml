@@ -182,7 +182,7 @@ services:
       - diun.enable=true
 
   bazarr:
-    image: docker.io/linuxserver/bazarr:1.6.2
+    image: docker.io/linuxserver/bazarr:1.6.3
     container_name: media-bazarr
     restart: unless-stopped
     environment:
@@ -291,7 +291,7 @@ services:
       - diun.enable=true
 
   tdarr:
-    image: ghcr.io/haveagitgat/tdarr:3.12.00
+    image: ghcr.io/haveagitgat/tdarr:3.14.00
     container_name: media-tdarr
     restart: unless-stopped
     ports:
