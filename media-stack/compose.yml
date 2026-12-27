@@ -34,7 +34,7 @@ services:
 
 
   navidrome:
-    image: docker.io/deluan/navidrome:0.65.0
+    image: docker.io/deluan/navidrome:0.66.0
     container_name: media-navidrome
     restart: unless-stopped
     environment:
@@ -124,7 +124,7 @@ services:
       - diun.include_tags=^version-v\d+\.\d+$
 
   radarr:
-    image: docker.io/linuxserver/radarr:7.0.3
+    image: docker.io/linuxserver/radarr:7.1.2
     container_name: media-radarr
     restart: unless-stopped
     environment:
@@ -239,7 +239,7 @@ services:
       - diun.enable=true
 
   prowlarr:
-    image: docker.io/linuxserver/prowlarr:3.1.0
+    image: docker.io/linuxserver/prowlarr:3.2.1
     container_name: media-prowlarr
     restart: unless-stopped
     environment:
