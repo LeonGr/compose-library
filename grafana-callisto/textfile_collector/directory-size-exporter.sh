@@ -16,9 +16,9 @@ get_prometheus_metric() {
     echo "$DIRECTORY_SIZE_BYTES_METRIC_NAME{directory=\"$DIR_PATH\"} $SIZE_BYTES"
 }
 
-PATHS_FILE="/home/leon/Services/compose-library/grafana/textfile_collector/paths.txt"
-TMP_FILE="/home/leon/Services/compose-library/grafana/textfile_collector/tmp/directory-size.prom"
-OUTPUT_FILE="/home/leon/Services/compose-library/grafana/textfile_collector/prom/directory-size.prom"
+PATHS_FILE="/home/leon/Services/compose-library/grafana-callisto/textfile_collector/paths.txt"
+TMP_FILE="/home/leon/Services/compose-library/grafana-callisto/textfile_collector/tmp/directory-size.prom"
+OUTPUT_FILE="/home/leon/Services/compose-library/grafana-callisto/textfile_collector/prom/directory-size.prom"
 
 echo "# TYPE $DIRECTORY_SIZE_BYTES_METRIC_NAME" > "$TMP_FILE"
 
