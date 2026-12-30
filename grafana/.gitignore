@@ -1,2 +1,3 @@
 influxdb/
 loki/data
+grafana_postgres/

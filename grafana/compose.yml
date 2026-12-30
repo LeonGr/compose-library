@@ -7,10 +7,14 @@ services:
     environment:
       - GF_SERVER_ROOT_URL=${GF_SERVER_ROOT_URL}
       - GF_DATE_FORMATS_DEFAULT_TIMEZONE=UTC
+      - GF_DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@grafana-postgres/${POSTGRES_DB}
+      - GF_DATABASE_TYPE=postgres
     volumes:
       - grafana-storage:/var/lib/grafana
     ports:
       - 3000:3000
+    depends_on:
+      - db
     networks:
       - grafana
     labels:
@@ -22,6 +26,29 @@ services:
       - diun.sort_tags=semver
       # regular expression to filter tags
       - diun.include_tags=^\d+\.\d+\.\d+$
+      # enable diun
+      - diun.enable=true
+
+  db:
+    image: docker.io/library/postgres:19.0
+    container_name: grafana-postgres
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./grafana_postgres:/var/lib/postgresql/19/docker
+    networks:
+      - grafana
+    labels:
+      # watch all tags
+      - diun.watch_repo=true
+      # maximum number of tags to watch
+      - diun.max_tags=3
+      # sort by semantical versioning order
+      - diun.sort_tags=semver
+      # regular expression to filter tags
+      - diun.include_tags=^\d+\.\d+$
       # enable diun
       - diun.enable=true
 
